@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 4 Fraction Launchpad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap">
+<style>
+  :root{
+    --ground:#EBF0FB;
+    --surface:#FFFFFF;
+    --surface-2:#F4F7FE;
+    --ink:#1B2A50;
+    --ink-soft:#5A6890;
+    --line:#D6DFF3;
+    --line-strong:#C2CEEC;
+    --brand:#FF6B35;
+    --brand-ink:#C1451B;
+    --brand-soft:#FFEAE0;
+    --teal:#118C93;
+    --teal-soft:#DCF3F3;
+    --marigold:#F5A614;
+    --success:#2E9E62;
+    --success-soft:#DDF4E7;
+    --error:#DC4A69;
+    --error-soft:#FBE3E8;
+    --star:#F6B93B;
+    --shadow:0 1px 2px rgba(27,42,80,.06),0 8px 24px rgba(27,42,80,.08);
+    --shadow-lg:0 12px 40px rgba(27,42,80,.16);
+    --radius:18px;
+    --radius-sm:12px;
+    --maxw:960px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#0E1730;
+      --surface:#17223F;
+      --surface-2:#1E2B4C;
+      --ink:#EAF0FF;
+      --ink-soft:#9DAED8;
+      --line:#2A3960;
+      --line-strong:#374a78;
+      --brand:#FF8253;
+      --brand-ink:#FFB294;
+      --brand-soft:#3A2418;
+      --teal:#38C7CE;
+      --teal-soft:#123236;
+      --marigold:#FFC24B;
+      --success:#48C489;
+      --success-soft:#123726;
+      --error:#FF7089;
+      --error-soft:#3A1B24;
+      --star:#FFD36B;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+      --shadow-lg:0 12px 40px rgba(0,0,0,.5);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#0E1730;
+    --surface:#17223F;
+    --surface-2:#1E2B4C;
+    --ink:#EAF0FF;
+    --ink-soft:#9DAED8;
+    --line:#2A3960;
+    --line-strong:#374a78;
+    --brand:#FF8253;
+    --brand-ink:#FFB294;
+    --brand-soft:#3A2418;
+    --teal:#38C7CE;
+    --teal-soft:#123236;
+    --marigold:#FFC24B;
+    --success:#48C489;
+    --success-soft:#123726;
+    --error:#FF7089;
+    --error-soft:#3A1B24;
+    --star:#FFD36B;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+    --shadow-lg:0 12px 40px rgba(0,0,0,.5);
+  }
+
+  *{box-sizing:border-box}
+  body{
+    background:var(--ground);
+    color:var(--ink);
+    font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    line-height:1.55;
+    margin:0;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:22px 20px 64px}
+  h1,h2,h3{font-family:"Fredoka",sans-serif;font-weight:600;text-wrap:balance;margin:0}
+  .eyebrow{
+    font-family:"Fredoka",sans-serif;font-weight:600;letter-spacing:.12em;
+    text-transform:uppercase;font-size:.72rem;color:var(--brand-ink);
+  }
+
+  /* Header */
+  header.hero{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 24px;
+    box-shadow:var(--shadow);
+    display:flex;flex-wrap:wrap;gap:18px 24px;align-items:center;justify-content:space-between;
+    position:relative;overflow:hidden;
+  }
+  header.hero::before{
+    content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;
+    background:radial-gradient(circle at center,var(--brand-soft),transparent 70%);
+    pointer-events:none;
+  }
+  .hero-text{max-width:60ch;position:relative;z-index:1}
+  .hero-text h1{font-size:1.9rem;line-height:1.1;margin:.28em 0 .18em}
+  .hero-text p{margin:0;color:var(--ink-soft);font-size:1rem}
+  .theme-toggle{
+    position:relative;z-index:1;
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--surface-2);border:1px solid var(--line);
+    color:var(--ink);font-family:"Fredoka",sans-serif;font-weight:500;font-size:.85rem;
+    padding:9px 14px;border-radius:999px;cursor:pointer;
+  }
+  .theme-toggle:hover{border-color:var(--line-strong)}
+
+  /* Parent note */
+  .note{
+    margin-top:14px;
+    display:flex;gap:12px;align-items:flex-start;
+    background:var(--teal-soft);border:1px solid color-mix(in srgb,var(--teal) 30%,transparent);
+    border-radius:var(--radius-sm);padding:13px 16px;font-size:.92rem;color:var(--ink);
+  }
+  .note .dot{flex:none;width:26px;height:26px;border-radius:8px;background:var(--teal);
+    color:#fff;display:grid;place-items:center;font-family:"Fredoka";font-weight:600;font-size:.9rem}
+
+  /* Skill picker */
+  .picker{margin-top:24px}
+  .picker h2{font-size:1.05rem;color:var(--ink-soft);font-weight:500;margin-bottom:12px}
+  .skills{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:12px;
+  }
+  @media (max-width:760px){.skills{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:420px){.skills{grid-template-columns:1fr}}
+  .skill{
+    text-align:left;cursor:pointer;
+    background:var(--surface);border:1.5px solid var(--line);
+    border-radius:var(--radius-sm);padding:14px 14px 15px;
+    display:flex;flex-direction:column;gap:6px;transition:transform .12s,border-color .12s,box-shadow .12s;
+    color:var(--ink);font-family:inherit;
+  }
+  .skill:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--line-strong)}
+  .skill .ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+    font-family:"Fredoka";font-weight:700;font-size:1.05rem;color:#fff;line-height:1}
+  .skill .name{font-family:"Fredoka";font-weight:600;font-size:.98rem;line-height:1.15}
+  .skill .sub{font-size:.78rem;color:var(--ink-soft);line-height:1.25}
+  .skill[aria-pressed="true"]{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+  .skill:focus-visible,.btn:focus-visible,.theme-toggle:focus-visible,.opt:focus-visible,#answer:focus-visible{
+    outline:3px solid var(--brand);outline-offset:2px}
+
+  /* Practice panel */
+  .panel{
+    margin-top:20px;background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;
+  }
+  .panel-head{
+    display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;
+    padding:16px 22px;border-bottom:1px solid var(--line);background:var(--surface-2);
+  }
+  .panel-head .title{display:flex;align-items:center;gap:11px}
+  .panel-head .title .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    color:#fff;font-family:"Fredoka";font-weight:700;font-size:.95rem}
+  .panel-head .title h2{font-size:1.15rem}
+  .panel-head .title .hint-line{font-size:.8rem;color:var(--ink-soft);margin-top:1px}
+
+  /* Scoreboard */
+  .scores{display:flex;gap:9px}
+  .score{background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    padding:7px 13px;text-align:center;min-width:66px}
+  .score .n{font-family:"Fredoka";font-weight:700;font-size:1.3rem;line-height:1;
+    font-variant-numeric:tabular-nums;color:var(--ink)}
+  .score .l{font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-top:3px}
+  .score.streak .n{color:var(--brand-ink)}
+  .score.best .n{color:var(--teal)}
+
+  /* Problem area */
+  .problem{padding:30px 22px 24px;text-align:center}
+  .prompt-label{font-family:"Fredoka";font-weight:500;color:var(--ink-soft);font-size:.95rem;margin-bottom:10px}
+  .equation{
+    font-family:"Fredoka";font-weight:600;color:var(--ink);
+    font-size:clamp(2.4rem,9vw,3.9rem);line-height:1.05;letter-spacing:.01em;
+    font-variant-numeric:tabular-nums;text-wrap:balance;margin:0 auto;
+  }
+  .equation .q{color:var(--brand)}
+  .wordq{
+    font-family:"Nunito";font-weight:700;font-size:clamp(1.05rem,3.4vw,1.35rem);
+    line-height:1.4;max-width:34ch;margin:0 auto;color:var(--ink)}
+
+  .answer-row{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:24px;flex-wrap:wrap}
+  #answer{
+    width:150px;font-family:"Fredoka";font-weight:600;font-size:1.6rem;text-align:center;
+    padding:10px 12px;border-radius:14px;border:2px solid var(--line-strong);
+    background:var(--surface-2);color:var(--ink);font-variant-numeric:tabular-nums;
+  }
+  #answer::placeholder{color:var(--ink-soft);opacity:.55;font-weight:500}
+
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:460px;margin:22px auto 0}
+  @media (max-width:460px){.choices{grid-template-columns:1fr}}
+  .opt{
+    font-family:"Nunito";font-weight:700;font-size:1.02rem;cursor:pointer;
+    background:var(--surface-2);border:2px solid var(--line);color:var(--ink);
+    border-radius:14px;padding:13px 14px;text-align:center;transition:border-color .12s,background .12s}
+  .opt:hover{border-color:var(--line-strong)}
+  .opt.right{border-color:var(--success);background:var(--success-soft)}
+  .opt.wrong{border-color:var(--error);background:var(--error-soft)}
+
+  .btn{
+    font-family:"Fredoka";font-weight:600;font-size:1rem;cursor:pointer;border:none;
+    padding:11px 20px;border-radius:14px;transition:transform .1s,filter .12s;line-height:1}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 4px 0 var(--brand-ink)}
+  .btn-primary:hover{filter:brightness(1.04)}
+  .btn-primary:active{box-shadow:0 2px 0 var(--brand-ink)}
+  .btn-ghost{background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--line-strong)}
+
+  /* Feedback */
+  .feedback{min-height:30px;margin-top:18px;font-family:"Fredoka";font-weight:600;font-size:1.15rem;
+    display:flex;align-items:center;justify-content:center;gap:8px}
+  .feedback.good{color:var(--success)}
+  .feedback.bad{color:var(--error)}
+  .feedback .stars{letter-spacing:2px}
+
+  /* Strategy */
+  .strategy{
+    margin:4px 22px 0;background:var(--surface-2);border:1px dashed var(--line-strong);
+    border-radius:var(--radius-sm);padding:0;overflow:hidden;max-height:0;transition:max-height .28s ease;
+  }
+  .strategy.open{max-height:420px}
+  .strategy-inner{padding:16px 20px;text-align:left}
+  .strategy-inner h4{font-family:"Fredoka";font-weight:600;color:var(--teal);font-size:.95rem;margin:0 0 8px}
+  .strategy-inner .steps{font-size:1rem;line-height:1.7;color:var(--ink);font-variant-numeric:tabular-nums}
+  .strategy-inner .steps b{color:var(--brand-ink)}
+
+  .controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:6px 22px 20px;margin-top:8px}
+
+  /* IXL bar */
+  .ixl-bar{border-top:1px solid var(--line);background:var(--surface-2);padding:16px 22px 18px}
+  .ixl-head{display:flex;align-items:center;gap:10px;font-family:"Fredoka";font-weight:500;
+    font-size:.92rem;color:var(--ink);margin-bottom:12px;flex-wrap:wrap}
+  .ixl-badge{flex:none;display:inline-grid;place-items:center;background:#1D8A4C;color:#fff;
+    font-family:"Fredoka";font-weight:700;font-size:.78rem;letter-spacing:.03em;
+    padding:3px 9px;border-radius:7px;line-height:1.3}
+  .ixl-links{display:flex;flex-wrap:wrap;gap:9px}
+  .ixl-chip{display:inline-flex;align-items:center;gap:7px;text-decoration:none;
+    background:var(--surface);border:1.5px solid var(--line-strong);border-radius:11px;
+    padding:8px 13px;font-family:"Nunito";font-weight:700;font-size:.88rem;color:var(--ink);
+    transition:border-color .12s,transform .1s,box-shadow .12s}
+  .ixl-chip:hover{border-color:#2AA55F;color:#2AA55F;transform:translateY(-1px);box-shadow:var(--shadow)}
+  .ixl-chip .ext{font-size:.8rem;opacity:.65}
+  .ixl-note{margin:12px 0 0;font-size:.78rem;color:var(--ink-soft)}
+
+  /* Footer tools */
+  .tools{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:640px){.tools{grid-template-columns:1fr}}
+  .tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);
+    padding:16px 18px;box-shadow:var(--shadow)}
+  .tool h3{font-size:1rem;margin-bottom:6px}
+  .tool p{margin:0 0 12px;font-size:.9rem;color:var(--ink-soft)}
+  footer.credit{margin-top:26px;text-align:center;font-size:.8rem;color:var(--ink-soft)}
+
+  /* Worksheet (print) */
+  #worksheet{display:none}
+  .ws-open #worksheet{
+    display:block;margin-top:20px;background:var(--surface);color:var(--ink);
+    border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+  #worksheet h3{font-size:1.1rem;margin-bottom:2px}
+  #worksheet .ws-meta{font-size:.85rem;color:var(--ink-soft);margin-bottom:16px}
+  #worksheet ol{columns:2;column-gap:40px;padding-left:22px;margin:0}
+  @media (max-width:520px){#worksheet ol{columns:1}}
+  #worksheet li{font-family:"Nunito";font-weight:700;font-size:1.05rem;margin-bottom:16px;
+    break-inside:avoid;font-variant-numeric:tabular-nums;line-height:1.4}
+  #worksheet .wq{white-space:normal}
+  #worksheet .key{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line-strong);
+    font-size:.85rem;color:var(--ink-soft)}
+  #worksheet .key b{color:var(--ink)}
+  .ws-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+  @media print{
+    body{background:#fff;color:#000}
+    .wrap>*{display:none !important}
+    .ws-open #worksheet{display:block !important;box-shadow:none;border:none;margin:0}
+    #worksheet .key{display:none}
+    .ws-actions{display:none}
+    #worksheet ol{columns:2}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none !important}}
+  /* ---- Unit 3 additions ---- */
+  .strategy.open{max-height:1600px}
+  .strategy-inner{overflow-x:auto}
+  .rem-label{font-family:"Fredoka";font-weight:600;font-size:1.5rem;color:var(--brand)}
+  #rem{
+    width:84px;font-family:"Fredoka";font-weight:600;font-size:1.6rem;text-align:center;
+    padding:10px 8px;border-radius:14px;border:2px solid var(--line-strong);
+    background:var(--surface-2);color:var(--ink);font-variant-numeric:tabular-nums;
+  }
+  #rem::placeholder{color:var(--ink-soft);opacity:.55;font-weight:500}
+  #rem:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+  .qr-help{width:100%;text-align:center;font-size:.8rem;color:var(--ink-soft);margin-top:-2px}
+  .am{display:flex;align-items:flex-end;margin:12px 0 4px;min-width:min-content}
+  .am-side{height:64px;display:grid;place-items:center;padding:0 10px 0 2px;
+    font-family:"Fredoka";font-weight:700;color:var(--teal);font-size:1.15rem}
+  .am-box{display:flex;flex-direction:column;flex-basis:0;min-width:62px}
+  .am-top{text-align:center;font-weight:800;color:var(--brand-ink);font-size:.9rem;padding-bottom:3px}
+  .am-in{height:64px;display:grid;place-items:center;border:2px solid var(--teal);
+    background:var(--teal-soft);font-weight:700;font-size:.95rem;margin-left:-2px;padding:0 6px}
+  .am-box:first-of-type .am-in{margin-left:0;border-radius:8px 0 0 8px}
+  .am-box.last .am-in{border-radius:0 8px 8px 0}
+  .am-box.only .am-in{border-radius:8px}
+  .am-rem{height:64px;display:grid;place-items:center;padding:0 12px;margin-left:8px;
+    border:2px dashed var(--line-strong);border-radius:8px;font-weight:700;color:var(--ink-soft);white-space:nowrap}
+  .am-cap{font-size:.82rem;color:var(--ink-soft);line-height:1.4}
+  .ld{margin-top:12px;border-top:1px dashed var(--line-strong);padding-top:10px}
+  .ld summary{cursor:pointer;font-family:"Fredoka";font-weight:600;color:var(--teal);font-size:.92rem}
+  .ld ol{margin:8px 0 0;padding-left:22px}
+  .ld li{margin-bottom:4px}
+  .shp{font-size:1.25em;line-height:1}
+  .pattern-row{font-size:1.5rem;letter-spacing:.18em;margin:10px 0 6px;font-family:"Fredoka"}
+  .vocab{grid-column:1/-1}
+  .vocab dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 20px}
+  .vocab dt{font-family:"Fredoka";font-weight:600;color:var(--brand-ink)}
+  .vocab dd{margin:0;font-size:.88rem;color:var(--ink-soft)}
+  .strike{text-decoration:line-through;opacity:.6}
+  @media print{#worksheet .wq{font-size:1rem}}
+
+  /* ---- Unit 4 additions: fractions ---- */
+  .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .1em}
+  .fr .fn{border-bottom:3px solid currentColor;padding:0 .22em .1em}
+  .fr .fd{padding:.1em .22em 0}
+  .cmp{font-family:"Fredoka";font-weight:700;font-size:1.3em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-text">
+      <span class="eyebrow">4th Grade · Unit 4</span>
+      <h1>Fraction Launchpad</h1>
+      <p>Practice the skills from the Fraction Equivalence and Ordering unit — as many rounds as you like, with instant feedback and a "Show me how" helper for every problem.</p>
+    </div>
+    <button class="theme-toggle" id="themeBtn" type="button" aria-label="Switch light or dark theme">
+      <span id="themeIcon">◐</span><span id="themeLabel">Theme</span>
+    </button>
+  </header>
+
+  <div class="note">
+    <span class="dot">✦</span>
+    <div><b>For grown-ups:</b> Pick a skill below and have your child type each answer, then press <b>Check</b>. For fraction problems, the top box is the <b>numerator</b> and the bottom box is the <b>denominator</b>. For comparisons, tap the symbol that makes the statement true (<b>&lt;</b>, <b>=</b>, or <b>&gt;</b>). Green means correct — a wrong answer just says "try again," so there's no penalty for exploring. Tap <b>Show me how</b> to see the same steps we use in class, or build a printable worksheet at the bottom.</div>
+  </div>
+
+  <section class="picker">
+    <h2>Choose a skill to practice</h2>
+    <div class="skills" id="skills"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div class="title">
+        <span class="ico" id="pIco"></span>
+        <div>
+          <h2 id="pTitle"></h2>
+          <div class="hint-line" id="pHint"></div>
+        </div>
+      </div>
+      <div class="scores">
+        <div class="score"><div class="n" id="sCorrect">0</div><div class="l">Correct</div></div>
+        <div class="score streak"><div class="n" id="sStreak">0</div><div class="l">Streak</div></div>
+        <div class="score best"><div class="n" id="sBest">0</div><div class="l">Best</div></div>
+      </div>
+    </div>
+
+    <div class="problem">
+      <div class="prompt-label" id="promptLabel"></div>
+      <div id="qHolder"></div>
+      <div class="answer-row" id="answerRow">
+        <input id="answer" type="text" inputmode="numeric" autocomplete="off" placeholder="?" aria-label="Numerator">
+        <span class="rem-label" id="remLabel" aria-hidden="true">/</span>
+        <input id="rem" type="text" inputmode="numeric" autocomplete="off" placeholder="?" aria-label="Denominator">
+        <button class="btn btn-primary" id="checkBtn" type="button">Check</button>
+        <div class="qr-help" id="qrHelp">numerator &nbsp;·&nbsp; denominator</div>
+      </div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+
+    <div class="strategy" id="strategy"><div class="strategy-inner">
+      <h4>Here's a way to think about it</h4>
+      <div class="steps" id="strategySteps"></div>
+    </div></div>
+
+    <div class="controls">
+      <button class="btn btn-ghost" id="hintBtn" type="button">💡 Show me how</button>
+      <button class="btn btn-ghost" id="nextBtn" type="button">New problem →</button>
+    </div>
+
+    <div class="ixl-bar">
+      <div class="ixl-head">
+        <span class="ixl-badge">IXL</span>
+        <span>Keep going online — these IXL skills match what you're practicing:</span>
+      </div>
+      <div class="ixl-links" id="ixlLinks"></div>
+      <p class="ixl-note">IXL offers a few free questions each day; a school or family subscription unlocks unlimited practice.</p>
+    </div>
+  </section>
+
+  <section class="tools">
+    <div class="tool">
+      <h3>Make a printable worksheet</h3>
+      <p>Build 10 fresh problems for the skill you're practicing — with an answer key for the grown-up — and print it out.</p>
+      <button class="btn btn-primary" id="wsBtn" type="button">Build 10 problems</button>
+    </div>
+    <div class="tool">
+      <h3>What's in this unit?</h3>
+      <p>Factors and multiples, prime and composite numbers, equivalent fractions with smaller units and larger units, comparing fractions with the same numerator or denominator, using 1 whole and ½ as benchmarks, and ordering fractions.</p>
+      <p style="margin:0"><b>How we compare in class:</b> we either make the denominators match (common denominators) or ask how far each fraction is from a benchmark like 1 or ½. The "Show me how" helper follows those same steps, so you and your child will be speaking the same language.</p>
+    </div>
+    <div class="tool vocab">
+      <h3>Words to know</h3>
+      <dl>
+        <div><dt>Factor</dt><dd>A number that divides evenly into another number. The factors of 12 include 1, 2, 3, 4, 6, and 12.</dd></div>
+        <div><dt>Multiple</dt><dd>The product of a number and a whole number. 12 is a multiple of 3 because 3 × 4 = 12.</dd></div>
+        <div><dt>Prime number</dt><dd>A number with exactly two factors: 1 and itself. 7 is prime.</dd></div>
+        <div><dt>Composite number</dt><dd>A number with more than two factors. 9 is composite because 1, 3, and 9 are its factors.</dd></div>
+        <div><dt>Equivalent fractions</dt><dd>Fractions that name the same amount. 1/2 = 2/4 = 3/6.</dd></div>
+        <div><dt>Common denominator</dt><dd>The same bottom number for two fractions, which makes them easy to compare.</dd></div>
+        <div><dt>Benchmark</dt><dd>An easy reference point, like 1 whole or ½, that helps you judge a fraction's size.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div id="worksheet" aria-live="polite">
+    <h3 id="wsTitle"></h3>
+    <div class="ws-meta">Name: ____________________________  Date: ______________</div>
+    <ol id="wsList"></ol>
+    <div class="key" id="wsKey"></div>
+    <div class="ws-actions">
+      <button class="btn btn-primary" id="wsPrint" type="button">Print this worksheet</button>
+      <button class="btn btn-ghost" id="wsHide" type="button">Hide</button>
+    </div>
+  </div>
+
+  <footer class="credit">Made for at-home practice · Unit 4: Fraction Equivalence and Ordering</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var rnd=function(a,b){return Math.floor(Math.random()*(b-a+1))+a;};
+  var pick=function(arr){return arr[Math.floor(Math.random()*arr.length)];};
+  var shuffle=function(a){for(var i=a.length-1;i>0;i--){var j=rnd(0,i),t=a[i];a[i]=a[j];a[j]=t;}return a;};
+  var NAMES=["Shonda","Emmett","Alton","Eva","Vicki","Terrance","Alvaro","Priya","Marcus","Lena","Deja","Owen","Rosa","Malik","Cara"];
+  var IXL="https://www.ixl.com/math/";
+  var IXL_EQ=[{n:"Identify equivalent fractions",u:IXL+"grade-4/identify-equivalent-fractions"},
+               {n:"Equivalent fractions lesson",u:IXL+"lessons/equivalent-fractions"}];
+  var IXL_CMP=[{n:"Compare fractions",u:IXL+"grade-4/compare-fractions"},
+               {n:"Comparing fractions lesson",u:IXL+"lessons/comparing-fractions"}];
+  var IXL_LIST=[{n:"All fraction skills (IXL list)",u:IXL+"fractions"},
+                {n:"Grade 4 math skills",u:IXL+"grade-4"}];
+
+  function isPrime(n){ if(n<2) return false; for(var i=2;i*i<=n;i++) if(n%i===0) return false; return true; }
+  function gcd(a,b){ return b===0?a:gcd(b,a%b); }
+  function fr(a,b){ return "<span class='fr'><span class='fn'>"+a+"</span><span class='fd'>"+b+"</span></span>"; }
+  function sym(a,b){ return a>b?">":(a<b?"<":"="); }
+  function opts(sy){
+    return ["<","=",">"].map(function(s){ return {t:"<span class='cmp'>"+s+"</span>", ok:s===sy}; });
+  }
+  function eqPair(n,d){ return {n:n,d:d}; }
+
+  var SKILLS={
+    mult:{
+      name:"Multiples", sub:"counting by numbers", ico:"×", color:"#FF6B35",
+      title:"Multiples", hint:"A multiple is what you get when you count by a number",
+      ixl:IXL_LIST, label:"Find the multiple",
+      gen:function(){
+        var t=rnd(0,1);
+        if(t===0){
+          var d=rnd(3,9), n=rnd(4,12), ans=d*n;
+          return {type:"numeric",display:"word",ans:ans,
+            text:"What is the "+ord(n)+" multiple of "+d+"?",
+            strat:"Count by "+d+"s: "+list(d,n)+"<br>The "+ord(n)+" multiple is <b>"+ans+"</b>."};
+        }
+        var m=rnd(3,9), k=rnd(6,12), N=m*k, yes=rnd(0,1)===0, tgt=yes?m:(m+1);
+        if(!yes && N%(m+1)===0) tgt=m+2;
+        var okChoice=N%tgt===0;
+        return {type:"choice",display:"word",
+          choices:[{t:"Yes — "+N+" is a multiple of "+tgt,ok:okChoice},{t:"No — "+N+" is not a multiple of "+tgt,ok:!okChoice}],
+          text:"Is <b>"+N+"</b> a multiple of <b>"+tgt+"</b>?",
+          strat:N+" ÷ "+tgt+" = "+(N/tgt)+" "+(okChoice?"(no remainder)":"(there's a remainder: "+(N%tgt)+")")+"<br>"+
+            (okChoice?"Since the division has no remainder, <b>"+N+"</b> is a multiple of "+tgt+".":"A multiple has no remainder, so <b>"+N+"</b> is not a multiple of "+tgt+".")};
+      }
+    },
+    factor:{
+      name:"Factor pairs", sub:"find the other factor", ico:"×÷", color:"#8155C4",
+      title:"Factor pairs", hint:"If one factor is known, divide to find the other",
+      ixl:IXL_LIST, label:"Find the missing factor",
+      gen:function(){
+        var a=rnd(3,12), b=rnd(3,12), N=a*b;
+        return {type:"numeric",display:"word",ans:b,
+          text:"One factor of "+N+" is "+a+". What is the other factor in the pair?",
+          strat:N+" ÷ "+a+" = <b>"+b+"</b><br>So "+a+" × "+b+" = "+N+". The factor pair is <b>("+a+", "+b+")</b>."};
+      }
+    },
+    prime:{
+      name:"Prime or composite", sub:"how many factors?", ico:"P", color:"#118C93",
+      title:"Prime or composite?", hint:"Prime numbers have exactly two factors; composite numbers have more",
+      ixl:IXL_LIST, label:"Decide",
+      gen:function(){
+        var pool=[]; for(var i=4;i<=60;i++) pool.push(i);
+        var n=pick(pool), p=isPrime(n);
+        var fl=[]; for(var f=1;f<=n;f++) if(n%f===0) fl.push(f);
+        return {type:"choice",display:"word",
+          choices:[{t:"Prime",ok:p},{t:"Composite",ok:!p}],
+          text:"Is <b>"+n+"</b> prime or composite?",
+          strat:"Factors of "+n+": "+fl.join(", ")+"<br>"+
+            (p?"Only <b>two</b> factors (1 and "+n+"), so it is <b>prime</b>.":"More than two factors, so it is <b>composite</b>.")};
+      }
+    },
+    small:{
+      name:"Equivalent (smaller units)", sub:"multiply top and bottom", ico:"≡", color:"#2E9E62",
+      title:"Equivalent fractions with smaller units", hint:"Multiply the numerator and denominator by the same number",
+      ixl:IXL_EQ, label:"Find the missing numerator",
+      gen:function(){
+        var b=rnd(2,6), a=rnd(1,b-1), n=rnd(2,4), nb=b*n, na=a*n;
+        return {type:"numeric",display:"eq",ans:na,
+          text:fr(a,b)+" &nbsp;=&nbsp; "+fr("?",nb),
+          strat:"Denominator: "+b+" × "+n+" = <b>"+nb+"</b><br>Numerator: "+a+" × "+n+" = <b>"+na+"</b><br>"+
+            "So "+fr(a,b)+" = "+fr(na,nb)+". The pieces are smaller, but the amount is the same."};
+      }
+    },
+    large:{
+      name:"Equivalent (larger units)", sub:"divide by a common factor", ico:"÷", color:"#C2417A",
+      title:"Equivalent fractions with larger units", hint:"Divide the numerator and denominator by the same number",
+      ixl:IXL_EQ, label:"Find the missing numerator",
+      gen:function(){
+        var y=rnd(2,6), x=rnd(1,y-1), f=rnd(2,4), B=y*f, A=x*f;
+        return {type:"numeric",display:"eq",ans:x,
+          text:fr(A,B)+" &nbsp;=&nbsp; "+fr("?",y),
+          strat:"Denominator: "+B+" ÷ "+f+" = <b>"+y+"</b><br>Numerator: "+A+" ÷ "+f+" = <b>"+x+"</b><br>"+
+            "So "+fr(A,B)+" = "+fr(x,y)+". The pieces are bigger, but the amount is the same."};
+      }
+    },
+    samed:{
+      name:"Compare: same denominator", sub:"or same numerator", ico:"<", color:"#3A7BD5",
+      title:"Comparing fractions", hint:"Use common denominators — or ask whether the pieces are bigger or smaller",
+      ixl:IXL_CMP, label:"Pick < , = or >",
+      gen:function(){
+        var t=rnd(0,1), d=rnd(3,12), a=rnd(1,d-1), c=rnd(1,d-1), b=d;
+        if(t===1){ var n=rnd(2,8), x=rnd(2,9), y=rnd(2,9); a=n; c=n; b=x; var dd=y; if(b===dd) dd++; return cmpHTML(a,b,c,dd); }
+        return cmpHTML(a,b,c,b);
+      }
+    },
+    cross:{
+      name:"Compare: any fractions", sub:"common denominators", ico:"≷", color:"#DC7A2E",
+      title:"Compare fractions with different denominators", hint:"Make the denominators match, then compare the numerators",
+      ixl:IXL_CMP, label:"Pick < , = or >",
+      gen:function(){
+        var b=rnd(2,8), d=rnd(2,8), a=rnd(1,b), c=rnd(1,d);
+        return cmpHTML(a,b,c,d);
+      }
+    },
+    bench1:{
+      name:"Benchmark: 1 whole", sub:"more or less than 1?", ico:"1", color:"#F5A614",
+      title:"Using 1 whole as a benchmark", hint:"Is each fraction more than 1 whole, or less?",
+      ixl:IXL_CMP, label:"Pick < , = or >",
+      gen:function(){
+        var a=rnd(5,13), b=rnd(4,12);
+        if(a===b) a++;
+        var c=rnd(2,11), d=rnd(3,12); if(c===d) c++;
+        var s1=a>b?"more than 1":"less than 1", s2=c>d?"more than 1":"less than 1";
+        var sy=sym(a/b,c/d);
+        return {type:"choice",display:"eq",choices:opts(sy),
+          text:fr(a,b)+" &nbsp;?&nbsp; "+fr(c,d),
+          strat:fr(a,b)+" is <b>"+s1+"</b> (numerator "+(a>b?"bigger":"smaller")+" than denominator).<br>"+
+            fr(c,d)+" is <b>"+s2+"</b>.<br>"+
+            (sy===">"&&a>b&&c<d?"So the one with more than 1 whole is bigger.":
+              (sy==="<"&&a<b&&c>d?"So the one with more than 1 whole is bigger.":
+              "Both are on the same side of 1, so compare how far each is from 1 — or use common denominators.")) +
+            "<br>Answer: "+fr(a,b)+" "+sy+" "+fr(c,d)};
+      }
+    },
+    half:{
+      name:"Benchmark: ½", sub:"closer to ½ or not?", ico:"½", color:"#1D8A4C",
+      title:"Using one half as a benchmark", hint:"Double the numerator and compare to the denominator",
+      ixl:IXL_CMP, label:"Pick < , = or >",
+      gen:function(){
+        var b=rnd(3,12), a=rnd(1,b-1), d=rnd(3,12), c=rnd(1,d-1);
+        if(a*2===b) a++;
+        if(c*2===d) c++;
+        if(a>=b||c>=d) return this.gen();
+        var sy=sym(a/b,c/d);
+        return {type:"choice",display:"eq",choices:opts(sy),
+          text:fr(a,b)+" &nbsp;?&nbsp; "+fr(c,d),
+          strat:"Compare each to ½:<br>"+fr(a,b)+": "+(2*a)+" vs "+b+" → "+(2*a<b?"less than ½":"more than ½")+"<br>"+
+            fr(c,d)+": "+(2*c)+" vs "+d+" → "+(2*c<d?"less than ½":"more than ½")+"<br>"+
+            "Answer: "+fr(a,b)+" "+sy+" "+fr(c,d)};
+      }
+    },
+    order:{
+      name:"Order fractions", sub:"which is biggest?", ico:"↑", color:"#B5651D",
+      title:"Which fraction is the biggest?", hint:"Use a benchmark first, then check with common denominators",
+      ixl:IXL_CMP, label:"Pick the biggest",
+      gen:function(){
+        var set=[], seen={};
+        while(set.length<3){ var d=pick([2,3,4,5,6,8,10,12]), n=rnd(1,d); if(n===d||seen[n+"/"+d]) continue; seen[n+"/"+d]=1; set.push({n:n,d:d,v:n/d}); }
+        var best=set.reduce(function(m,x){return x.v>m.v?x:m;},set[0]);
+        var opts2=shuffle(set.map(function(x){return {t:fr(x.n,x.d),ok:x===best};}));
+        return {type:"choice",display:"eq",choices:opts2,
+          text:"Which is the <b>biggest</b>?",
+          strat:set.map(function(x){return fr(x.n,x.d)+" = "+x.v.toFixed(2);}).join(" &nbsp;·&nbsp; ")+"<br>"+
+            "Using decimals to check: the biggest is <b>"+fr(best.n,best.d)+"</b>. To check without decimals, make the denominators match."};
+      }
+    }
+  };
+  function cmpHTML(a,b,c,d){
+    var sy=sym(a/b,c/d), cd=b*d/gcd(b,d);
+    return {type:"choice",display:"eq",choices:opts(sy),
+      text:fr(a,b)+" &nbsp;?&nbsp; "+fr(c,d),
+      strat:"Common denominator: "+cd+"<br>"+fr(a,b)+" = "+fr(a*cd/b,cd)+" &nbsp;and&nbsp; "+fr(c,d)+" = "+fr(c*cd/d,cd)+"<br>"+
+        "Compare the numerators: "+(a*cd/b)+" "+sy+" "+(c*cd/d)+"<br>Answer: "+fr(a,b)+" "+sy+" "+fr(c,d)};
+  }
+  function ord(n){var s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0]);}
+  function list(d,n){ var o=[]; for(var i=1;i<=n;i++) o.push(i===n?"<b>"+(i*d)+"</b>":String(i*d)); return o.join(", "); }
+
+  var ORDER=["mult","factor","prime","small","large","samed","cross","bench1","half","order"];
+  var state={skill:"mult",current:null,solved:false,stats:{}};
+  ORDER.forEach(function(k){state.stats[k]={correct:0,streak:0,best:0};});
+  try{ var saved=JSON.parse(localStorage.getItem("u4best")||"{}"); ORDER.forEach(function(k){ if(saved[k]) state.stats[k].best=saved[k]; }); }catch(e){}
+  function saveBest(){ try{ var o={}; ORDER.forEach(function(k){o[k]=state.stats[k].best;}); localStorage.setItem("u4best",JSON.stringify(o)); }catch(e){} }
+
+  var $=function(id){return document.getElementById(id);};
+  var skillsEl=$("skills"), qHolder=$("qHolder"), answerRow=$("answerRow"),
+      answerEl=$("answer"), remEl=$("rem"), feedbackEl=$("feedback"), promptLabelEl=$("promptLabel"),
+      strategyEl=$("strategy"), strategyStepsEl=$("strategySteps");
+
+  ORDER.forEach(function(k){
+    var s=SKILLS[k], b=document.createElement("button");
+    b.className="skill"; b.type="button"; b.setAttribute("aria-pressed","false"); b.dataset.k=k;
+    b.innerHTML="<span class='ico' style='background:"+s.color+"'>"+s.ico+"</span>"+
+      "<span class='name'>"+s.name+"</span><span class='sub'>"+s.sub+"</span>";
+    b.addEventListener("click",function(){ selectSkill(k); });
+    skillsEl.appendChild(b);
+  });
+
+  function selectSkill(k){
+    state.skill=k;
+    Array.prototype.forEach.call(skillsEl.children,function(c){ c.setAttribute("aria-pressed", c.dataset.k===k?"true":"false"); });
+    var s=SKILLS[k];
+    $("pIco").textContent=s.ico; $("pIco").style.background=s.color;
+    $("pTitle").textContent=s.title; $("pHint").textContent=s.hint;
+    var ixlLinks=$("ixlLinks"); ixlLinks.innerHTML="";
+    s.ixl.forEach(function(item){
+      var a=document.createElement("a"); a.href=item.u; a.target="_blank"; a.rel="noopener noreferrer"; a.className="ixl-chip";
+      a.innerHTML=item.n+" <span class='ext' aria-hidden='true'>↗</span>"; ixlLinks.appendChild(a);
+    });
+    updateScores(); newProblem();
+  }
+  function updateScores(){ var st=state.stats[state.skill]; $("sCorrect").textContent=st.correct; $("sStreak").textContent=st.streak; $("sBest").textContent=st.best; }
+
+  function newProblem(){
+    state.current=SKILLS[state.skill].gen();
+    state.solved=false;
+    var p=state.current;
+    promptLabelEl.textContent=SKILLS[state.skill].label;
+    qHolder.innerHTML = p.display==="eq" ? "<div class='equation'>"+p.text+"</div>" : "<div class='wordq'>"+p.text+"</div>";
+    feedbackEl.textContent=""; feedbackEl.className="feedback";
+    strategyEl.classList.remove("open");
+    var old=qHolder.parentNode.querySelector(".choices"); if(old) old.remove();
+    if(p.type==="choice"){
+      answerRow.style.display="none";
+      var wrap=document.createElement("div"); wrap.className="choices";
+      p.choices.forEach(function(opt,idx){
+        var ob=document.createElement("button"); ob.className="opt"; ob.type="button"; ob.innerHTML=opt.t;
+        ob.addEventListener("click",function(){ checkChoice(idx,ob); }); wrap.appendChild(ob);
+      });
+      qHolder.parentNode.insertBefore(wrap, feedbackEl);
+    } else {
+      answerRow.style.display="flex";
+      answerEl.setAttribute("aria-label","Your answer");
+      answerEl.value=""; answerEl.disabled=false; answerEl.focus();
+      remEl.style.display=$("remLabel").style.display=$("qrHelp").style.display="none";
+    }
+  }
+  function celebrate(){
+    var st=state.stats[state.skill]; st.correct++; st.streak++;
+    if(st.streak>st.best){ st.best=st.streak; saveBest(); }
+    updateScores();
+    var starStr=""; for(var i=0;i<Math.min(st.streak,5);i++){starStr+="★";}
+    feedbackEl.className="feedback good";
+    feedbackEl.innerHTML=pick(["Correct!","Nice work!","You got it!","Way to go!","Yes!"])+" <span class='stars' style='color:var(--star)'>"+starStr+"</span>";
+    state.solved=true;
+  }
+  function stumble(msg){
+    var st=state.stats[state.skill]; st.streak=0; updateScores();
+    feedbackEl.className="feedback bad";
+    feedbackEl.textContent=msg||"Not quite — try again, or tap “Show me how.”";
+  }
+  function checkNumeric(){
+    if(state.solved){ newProblem(); return; }
+    var p=state.current, val=answerEl.value.trim().replace(/,/g,"");
+    if(val===""){ answerEl.focus(); return; }
+    if(Number(val)===p.ans){ celebrate(); answerEl.disabled=true; }
+    else { stumble(); answerEl.select(); }
+  }
+  function checkChoice(idx,btn){
+    if(state.solved) return;
+    if(state.current.choices[idx].ok){
+      btn.classList.add("right"); celebrate();
+      Array.prototype.forEach.call(btn.parentNode.querySelectorAll(".opt"),function(o){o.disabled=true;});
+    } else { btn.classList.add("wrong"); btn.disabled=true; stumble(); }
+  }
+  $("checkBtn").addEventListener("click",checkNumeric);
+  answerEl.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); checkNumeric(); } });
+  $("nextBtn").addEventListener("click",newProblem);
+  $("hintBtn").addEventListener("click",function(){ strategyStepsEl.innerHTML=state.current.strat; strategyEl.classList.toggle("open"); });
+
+  function currentThemePref(){
+    var el=document.documentElement;
+    if(el.getAttribute("data-theme")) return el.getAttribute("data-theme");
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark":"light";
+  }
+  function setThemeLabel(){ var t=currentThemePref(); $("themeIcon").textContent=t==="dark"?"☀":"☾"; $("themeLabel").textContent=t==="dark"?"Light":"Dark"; }
+  $("themeBtn").addEventListener("click",function(){
+    var next=currentThemePref()==="dark"?"light":"dark";
+    document.documentElement.setAttribute("data-theme",next);
+    try{ localStorage.setItem("u4theme",next); }catch(e){}
+    setThemeLabel();
+  });
+  try{ var savedT=localStorage.getItem("u4theme"); if(savedT){ document.documentElement.setAttribute("data-theme",savedT); } }catch(e){}
+  setThemeLabel();
+
+  function stripTags(html){ var d=document.createElement("div"); d.innerHTML=html; return d.textContent; }
+  function buildWorksheet(){
+    var s=SKILLS[state.skill];
+    $("wsTitle").textContent="Unit 4 Practice — "+s.name;
+    var list=$("wsList"), keys=[]; list.innerHTML="";
+    for(var i=0;i<10;i++){
+      var p=s.gen(), li=document.createElement("li");
+      if(p.type==="choice"){
+        li.innerHTML="<span class='wq'>"+p.text+"</span><br>"+p.choices.map(function(o){return "☐ "+stripTags(o.t);}).join("<br>");
+        keys.push(stripTags(p.choices.filter(function(o){return o.ok;})[0].t));
+      } else if(p.display==="eq"){
+        li.innerHTML="<span class='wq'>"+p.text+"</span>";
+        keys.push(String(p.ans));
+      } else {
+        li.innerHTML="<span class='wq'>"+p.text+"</span><br>Answer: ______";
+        keys.push(String(p.ans));
+      }
+      list.appendChild(li);
+    }
+    $("wsKey").innerHTML="<b>Answer key:</b> "+keys.map(function(a,idx){return (idx+1)+") "+a;}).join(" &nbsp; ");
+    document.body.classList.add("ws-open");
+    $("worksheet").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  $("wsBtn").addEventListener("click",buildWorksheet);
+  $("wsPrint").addEventListener("click",function(){ window.print(); });
+  $("wsHide").addEventListener("click",function(){ document.body.classList.remove("ws-open"); });
+
+  selectSkill("mult");
+})();
+</script>
+
+</body>
+</html>
