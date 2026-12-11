@@ -630,7 +630,7 @@
   function list(d,n){ var o=[]; for(var i=1;i<=n;i++) o.push(i===n?"<b>"+(i*d)+"</b>":String(i*d)); return o.join(", "); }
 
   var ORDER=["mult","factor","prime","small","large","samed","cross","bench1","half","order"];
-  var state={skill:"mult",current:null,solved:false,stats:{}};
+  var state={skill:"mult",current:null,solved:false,helped:false,example:null,stats:{}};
   ORDER.forEach(function(k){state.stats[k]={correct:0,streak:0,best:0};});
   try{ var saved=JSON.parse(localStorage.getItem("u4best")||"{}"); ORDER.forEach(function(k){ if(saved[k]) state.stats[k].best=saved[k]; }); }catch(e){}
   function saveBest(){ try{ var o={}; ORDER.forEach(function(k){o[k]=state.stats[k].best;}); localStorage.setItem("u4best",JSON.stringify(o)); }catch(e){} }
@@ -666,7 +666,7 @@
 
   function newProblem(){
     state.current=SKILLS[state.skill].gen();
-    state.solved=false;
+    state.solved=false; state.helped=false; state.example=null;
     var p=state.current;
     promptLabelEl.textContent=SKILLS[state.skill].label;
     qHolder.innerHTML = p.display==="eq" ? "<div class='equation'>"+p.text+"</div>" : "<div class='wordq'>"+p.text+"</div>";
@@ -689,13 +689,18 @@
     }
   }
   function celebrate(){
+    state.solved=true;
+    feedbackEl.className="feedback good";
+    if(state.helped){
+      updateScores();
+      feedbackEl.innerHTML="Good, you used the steps. No streak on this one, try the next.";
+      return;
+    }
     var st=state.stats[state.skill]; st.correct++; st.streak++;
     if(st.streak>st.best){ st.best=st.streak; saveBest(); }
     updateScores();
     var starStr=""; for(var i=0;i<Math.min(st.streak,5);i++){starStr+="★";}
-    feedbackEl.className="feedback good";
     feedbackEl.innerHTML=pick(["Correct!","Nice work!","You got it!","Way to go!","Yes!"])+" <span class='stars' style='color:var(--star)'>"+starStr+"</span>";
-    state.solved=true;
   }
   function stumble(msg){
     var st=state.stats[state.skill]; st.streak=0; updateScores();
@@ -719,7 +724,17 @@
   $("checkBtn").addEventListener("click",checkNumeric);
   answerEl.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); checkNumeric(); } });
   $("nextBtn").addEventListener("click",newProblem);
-  $("hintBtn").addEventListener("click",function(){ strategyStepsEl.innerHTML=state.current.strat; strategyEl.classList.toggle("open"); });
+  function workedExample(){
+    if(state.example) return state.example;
+    var ex=null, tries=0;
+    do { ex=SKILLS[state.skill].gen(); tries++; } while(ex.text===state.current.text && tries<25);
+    state.example=ex; return ex;
+  }
+  $("hintBtn").addEventListener("click",function(){
+    state.helped=true;
+    strategyStepsEl.innerHTML="<div class='example-label'><b>Worked example</b> (different numbers, same steps):</div>"+workedExample().strat;
+    strategyEl.classList.toggle("open");
+  });
 
   function currentThemePref(){
     var el=document.documentElement;
